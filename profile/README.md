@@ -53,7 +53,7 @@ AI 出现以后，我决定重新学一遍怎么写代码。
 |---|---|---|
 | [MoteFrame · 微构](https://github.com/byx-darwin/moteframe) | Rust | 面向嵌入式设备的可复用开发框架 |
 | [WearBase](https://github.com/byx-darwin/wearbase) | Rust 服务端 | 支持多 App 的智能穿戴运营后台 |
-| [MoteMQ](https://github.com/byx-darwin/motemq) | Rust | 面向私有化部署的 MQTT 5.0 Broker 与管理控制台（设计阶段） |
+| [MoteMQ](https://github.com/byx-darwin/motemq) | Rust | 面向私有化部署的 MQTT 3.1.1 / 5.0 Broker 与管理控制台 |
 | [gitflow-cli](https://github.com/byx-darwin/gitflow-cli) | Rust | 统一 GitHub、GitLab、GitCode 常用操作的命令行工具 |
 
 更多实验项目和文章配套代码将陆续在这里开放。
