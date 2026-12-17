@@ -2,7 +2,7 @@
 
 # MCAI Labs · 沐宸AI 开源实验室
 
-**[沐宸AI 技术网站](https://mcai-labs.github.io/)**　·　[在线读教程](https://mcai-labs.github.io/#courses)　·　[智慧屏专题](https://mcai-labs.github.io/smart-display/)　·　[开源项目](https://mcai-labs.github.io/projects/)
+**[沐宸AI 技术网站](https://www.mcai-labs.com/)**　·　[在线读教程](https://www.mcai-labs.com/#courses)　·　[智慧屏专题](https://www.mcai-labs.com/smart-display/)　·　[开源项目](https://www.mcai-labs.com/projects/)
 
 我是[皮哥（@byx-darwin）](https://github.com/byx-darwin)，在深圳做了 15 年研发。我发起了 MCAI Labs，在微信公众号「沐宸AI」写研发故事，在这里分享 **AI 编程实战、Rust 中文教程和嵌入式物联网实验**。
 
