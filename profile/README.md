@@ -8,16 +8,18 @@
 
 我还想知道，画完同一幅图，程序得往屏幕写多少次？下面这个实验就是我会交给 AI 的下一步任务。
 
-## 🧭 从公众号来，先选一个问题
+## 🧭 从公众号来，先选一条路线
 
-在微信搜 **沐宸AI**，看我怎么拆需求、做取舍。这里是配套的源码、测试和复现实验。
+**[打开沐宸AI 学习导航](https://github.com/MCAI-Labs/roadmap)**　·　[按编号找教程](https://github.com/MCAI-Labs/roadmap/blob/main/articles/index.md)　·　[智慧屏十阶段计划](https://github.com/MCAI-Labs/embedded-rust/tree/main/projects/smart-display)
 
-| 栏目 | 可以从这里开始 |
+在微信搜 **沐宸AI** 看研发故事。想动手做智慧屏，先学 RS-001，再做 ER-001。想让 AI 帮忙读代码，先试 AI-001，再用 OS-001 核对答案。
+
+| 栏目 | 第一次来，从这里开始 |
 | --- | --- |
-| 🤖 AI 编程 | [看 MoteMQ 的 AGENTS.md](https://github.com/byx-darwin/motemq/blob/main/AGENTS.md)，给 AI 一个改动，看看它能不能找到该改的文件和该跑的测试。 |
-| 🦀 Rust 课堂 | [读 MQTT 报文解析代码](https://github.com/byx-darwin/motemq/blob/main/crates/mqtt-protocol/src/lib.rs)，从 `Packet` 枚举和 `buffered_publish` 的返回值学起。 |
-| 🔌 嵌入式 | [动手做屏幕刷新实验](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory)，比较两种缓冲区的内存开销和写入次数。 |
-| 📦 开源工坊 | [拆解 rgf 的 Skills](https://github.com/byx-darwin/gitflow-cli/tree/dev/skills)，看看提 Issue、审代码这些重复工作，哪些可以交给工具。 |
+| [🤖 AI 编程](https://github.com/MCAI-Labs/ai-coding) | [AI-001 · 我的 AGENTS.md 里，哪些话值得留下？](https://github.com/MCAI-Labs/ai-coding/tree/main/03-context-engineering/ai-001-agents-md) |
+| [🦀 Rust 课堂](https://github.com/MCAI-Labs/rust-course) | [RS-001 · 让第一行 Rust 程序算出一帧有多大](https://github.com/MCAI-Labs/rust-course/tree/main/01-getting-started/rs-001-hello-display) |
+| [🔌 嵌入式](https://github.com/MCAI-Labs/embedded-rust) | [ER-001 · 智慧屏省下 48 字节，要多写几次？](https://github.com/MCAI-Labs/embedded-rust/tree/main/09-graphics/er-001-screen-refresh) |
+| [📦 开源工坊](https://github.com/MCAI-Labs/open-source-lab) | [OS-001 · MoteMQ 怎样判断一个主题名能不能用？](https://github.com/MCAI-Labs/open-source-lab/tree/main/projects/motemq/os-001-topic-name) |
 
 ## 🔬 智慧屏实验 · 省下 48 字节，要多写几次？
 
@@ -77,7 +79,7 @@ cargo test --locked --manifest-path examples/ui-low-memory/Cargo.toml --features
 
 MCAI Labs is the open-source home of 沐宸AI, a WeChat publication by [@byx-darwin](https://github.com/byx-darwin), a software engineer based in Shenzhen. I explore AI-assisted development and Rust through developer tools, embedded systems, and backend services.
 
-Start with the [display experiment](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory). Reducing the RGB565 buffer from 64 to 16 bytes increases the number of writes from 16 to 64 for the same 64 × 8 image. You can check both configurations on your computer. Measuring frame time and power consumption requires a real board.
+Browse the [learning roadmap](https://github.com/MCAI-Labs/roadmap) or start with the [display experiment](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory). Reducing the RGB565 buffer from 64 to 16 bytes increases the number of writes from 16 to 64 for the same 64 × 8 image. You can check both configurations on your computer. Measuring frame time and power consumption requires a real board.
 
 </details>
 
