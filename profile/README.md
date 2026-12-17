@@ -2,6 +2,8 @@
 
 # MCAI Labs · 沐宸AI 开源实验室
 
+**[沐宸AI 技术网站](https://mcai-labs.github.io/)**　·　[在线读教程](https://mcai-labs.github.io/#courses)　·　[智慧屏专题](https://mcai-labs.github.io/smart-display/)　·　[开源项目](https://mcai-labs.github.io/projects/)
+
 我是[皮哥（@byx-darwin）](https://github.com/byx-darwin)，在深圳做了 15 年研发。我发起了 MCAI Labs，在微信公众号「沐宸AI」写研发故事，在这里分享 **AI 编程实战、Rust 中文教程和嵌入式物联网实验**。
 
 从一行提示词，到一块智慧屏。你可以让 AI 帮你读懂 MoteMQ 的 MQTT 主题校验代码，也可以用 Rust 算出一帧图像占多少内存，再到 MoteFrame 里验证缓冲区大小怎样影响刷屏次数。
