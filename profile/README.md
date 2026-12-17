@@ -4,7 +4,7 @@
 
 我是皮哥，在深圳做研发，写了 15 年代码。
 
-做过后端服务、微服务框架、开发者工具，现在也在折腾智能戒指、智能手表和 Rust 嵌入式开发。
+做过后端服务、微服务框架、开发者工具，现在也在折腾智慧屏、智能手表和 Rust 嵌入式开发。
 
 AI 出现以后，我决定重新学一遍怎么写代码。
 
@@ -28,7 +28,7 @@ AI 出现以后，我决定重新学一遍怎么写代码。
 
 ### 🦀 Rust 嵌入式开发
 
-从点亮一盏 LED 开始，逐步走向完整的智能硬件。
+从点亮一盏 LED 开始，用 Rust 驱动传感器、处理触控输入，逐步做出一块智慧屏。
 
 - Embedded Rust 与 `no_std`
 - MCU、GPIO、I²C、SPI 与外设驱动
@@ -40,7 +40,7 @@ AI 出现以后，我决定重新学一遍怎么写代码。
 
 把重复的工作写成工具，把踩过的坑留给后来的人。
 
-- Go 与 Rust 后端工程实践
+- Rust 后端工程实践
 - 微服务脚手架与代码生成
 - Git 工作流与 CI/CD
 - 自动化测试与工程规范
@@ -52,7 +52,8 @@ AI 出现以后，我决定重新学一遍怎么写代码。
 | 项目 | 技术栈 | 简介 |
 |---|---|---|
 | [MoteFrame · 微构](https://github.com/byx-darwin/moteframe) | Rust | 面向嵌入式设备的可复用开发框架 |
-| [ncgo](https://github.com/byx-darwin/ncgo) | Go | 面向微服务研发的工程脚手架 |
+| [WearBase](https://github.com/byx-darwin/wearbase) | Rust 服务端 | 支持多 App 的智能穿戴运营后台 |
+| [MoteMQ](https://github.com/byx-darwin/motemq) | Rust | 面向私有化部署的 MQTT 5.0 Broker 与管理控制台（设计阶段） |
 | [gitflow-cli](https://github.com/byx-darwin/gitflow-cli) | Rust | 统一 GitHub、GitLab、GitCode 常用操作的命令行工具 |
 
 更多实验项目和文章配套代码将陆续在这里开放。
@@ -109,7 +110,7 @@ Our goal is to share practical examples, reproducible experiments, and reusable 
 **Areas of interest**
 
 - AI-assisted development and coding agents
-- Embedded Rust and wearable devices
+- Embedded Rust, smart displays, and wearable devices
 - Developer tooling and automation
 - Software architecture and testing
 - Real-world engineering practices
