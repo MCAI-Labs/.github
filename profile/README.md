@@ -2,120 +2,82 @@
 
 ## 👋 你好，这里是沐宸AI
 
-我是皮哥，在深圳做研发，写了 15 年代码。
+我是皮哥，在深圳做研发，写了 15 年代码。现在我用 AI 辅助编程，用 Rust 写开发工具、后端服务和嵌入式固件。
 
-做过后端服务、微服务框架、开发者工具，现在也在折腾智慧屏、智能手表和 Rust 嵌入式开发。
+**如果让 AI 帮智慧屏省点内存，它把像素缓冲区缩到原来的四分之一，测试也都过了。你会直接合并吗？**
 
-AI 出现以后，我决定重新学一遍怎么写代码。
+我还想知道，画完同一幅图，程序得往屏幕写多少次？下面这个实验就是我会交给 AI 的下一步任务。
 
-怎么让 AI 理解一个真实项目？怎么把重复的工作交给工具？怎么确认它写出来的程序，真的能在一块开发板上正常运行？
+## 🧭 从公众号来，先选一个问题
 
-这些问题，我想一边做，一边把答案记录下来。
+在微信搜 **沐宸AI**，看我怎么拆需求、做取舍。这里是配套的源码、测试和复现实验。
 
-**MCAI Labs 是「沐宸AI」的开源实验室。** 在这里，你可以找到公众号文章配套的代码、实验项目、开发工具，以及我在真实研发过程中积累的工程经验。
+| 栏目 | 可以从这里开始 |
+| --- | --- |
+| 🤖 AI 编程 | [看 MoteMQ 的 AGENTS.md](https://github.com/byx-darwin/motemq/blob/main/AGENTS.md)，给 AI 一个改动，看看它能不能找到该改的文件和该跑的测试。 |
+| 🦀 Rust 课堂 | [读 MQTT 报文解析代码](https://github.com/byx-darwin/motemq/blob/main/crates/mqtt-protocol/src/lib.rs)，从 `Packet` 枚举和 `buffered_publish` 的返回值学起。 |
+| 🔌 嵌入式 | [动手做屏幕刷新实验](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory)，比较两种缓冲区的内存开销和写入次数。 |
+| 📦 开源工坊 | [拆解 rgf 的 Skills](https://github.com/byx-darwin/gitflow-cli/tree/dev/skills)，看看提 Issue、审代码这些重复工作，哪些可以交给工具。 |
 
-## 🧭 我们在探索什么
+## 🔬 智慧屏实验 · 省下 48 字节，要多写几次？
 
-### 🤖 AI 编程实战
+先在电脑上模拟刷新一块 **64 × 8 像素**的区域。RGB565 每个像素占 2 字节。一次能装 32 个像素时，画完 512 个像素要写 16 次。换成 8 个像素的缓冲区，就要写 64 次。
 
-让 AI 参与真实的软件研发过程。
+| MoteFrame 配置 | 像素缓冲区 | 完整刷新一次的写入次数 |
+| --- | ---: | ---: |
+| 默认 | 64 字节 | 16 次 |
+| `ui-low-memory` | 16 字节 | 64 次 |
 
-- AI 编程工具的使用与协作
-- AGENTS.md、CLAUDE.md 与项目上下文管理
-- AI 辅助代码审查、测试与重构
-- Skills、Hooks 与研发流程自动化
-- AI 生成代码的验证与质量控制
+**省了 48 字节，多写了 48 次。** 如果每次写入前都要设置显示窗口，这笔开销就值得在板子上量一量。
 
-### 🦀 Rust 嵌入式开发
+<details>
+<summary><strong>在电脑上跑两组 Rust 测试，无需开发板</strong></summary>
 
-从点亮一盏 LED 开始，用 Rust 驱动传感器、处理触控输入，逐步做出一块智慧屏。
+准备好 Git 和 Rust 1.100.1，在一个还没有 `moteframe` 子目录的目录里运行下面的命令。首次运行需要下载依赖。
 
-- Embedded Rust 与 `no_std`
-- MCU、GPIO、I²C、SPI 与外设驱动
-- 传感器、蓝牙通信与低功耗设计
-- 嵌入式系统架构与可复用组件
-- 智能穿戴设备工程实践
+```sh
+git clone https://github.com/byx-darwin/moteframe.git
+cd moteframe
+git switch --detach 35b8c91660a8775e00839365a049f406f9531667
+cargo test --locked --manifest-path examples/ui-low-memory/Cargo.toml
+cargo test --locked --manifest-path examples/ui-low-memory/Cargo.toml --features ui-low-memory
+```
 
-### 🛠️ 开发者工具与工程效率
+两次都应看到 `render.rs` 的 14 项测试通过。打开[刷新测试](https://github.com/byx-darwin/moteframe/blob/35b8c91660a8775e00839365a049f406f9531667/examples/ui-low-memory/tests/render.rs)，搜索 `full_image_uses_actual_selected_array_and_bounded_writes`，看它如何核对像素内容和写入次数。
 
-把重复的工作写成工具，把踩过的坑留给后来的人。
+测试统计的是模拟显示接口的调用次数。真实屏幕的帧率和耗电还得在目标板上测。
 
-- Rust 后端工程实践
-- 微服务脚手架与代码生成
-- Git 工作流与 CI/CD
-- 自动化测试与工程规范
+</details>
 
-## 📦 相关开源项目
+**试着把这句话交给 AI**
 
-以下是皮哥目前维护的部分开源项目。
+> 先别改代码。请找出哪些测试能证明两种配置画出的像素一致，再指出哪些数据还不足以判断真机刷新速度。给出文件路径、测试名和验证方法。
 
-| 项目 | 技术栈 | 简介 |
-|---|---|---|
-| [MoteFrame · 微构](https://github.com/byx-darwin/moteframe) | Rust | 面向嵌入式设备的可复用开发框架 |
-| [WearBase](https://github.com/byx-darwin/wearbase) | Rust 服务端 | 支持多 App 的智能穿戴运营后台 |
-| [MoteMQ](https://github.com/byx-darwin/motemq) | Rust | 面向私有化部署的 MQTT 3.1.1 / 5.0 Broker 与管理控制台 |
-| [gitflow-cli](https://github.com/byx-darwin/gitflow-cli) | Rust | 统一 GitHub、GitLab、GitCode 常用操作的命令行工具 |
+## 🧰 皮哥维护的开源项目
 
-更多实验项目和文章配套代码将陆续在这里开放。
+| 项目 | 解决什么问题 | 从哪里读起 |
+| --- | --- | --- |
+| [MoteFrame · 微构](https://github.com/byx-darwin/moteframe) | 用 Rust 在资源有限的设备上处理显示、存储和蓝牙通信 | [低内存 UI 示例](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory) |
+| [WearBase](https://github.com/byx-darwin/wearbase) | 用 Rust 服务端支撑多个 App 的智能穿戴运营后台 | [服务端架构](https://github.com/byx-darwin/wearbase/blob/dev/docs/architecture.md) |
+| [MoteMQ](https://github.com/byx-darwin/motemq) | 面向私有化部署的 Rust MQTT 3.1.1 / 5.0 Broker 与管理控制台 | [本机启动与设备联调](https://github.com/byx-darwin/motemq#readme) |
+| [gitflow-cli · rgf](https://github.com/byx-darwin/gitflow-cli) | 用同一套 Rust 命令行工具操作 GitHub、GitLab 和 GitCode | [安装与上手](https://github.com/byx-darwin/gitflow-cli#readme) |
 
-## 📚 从这里开始
+## 🤝 一起做实验
 
-我们计划围绕以下几条主线，持续分享可以动手实践的内容。
+想让我下一篇拆哪段代码？欢迎[在这里提选题](https://github.com/MCAI-Labs/.github/issues/new)。写下你想实现的功能、已经试过的办法，以及卡住的那一步。
 
-| 系列 | 内容 |
-|---|---|
-| AI 编程实战 | 从项目说明到多智能体协作 |
-| 从零开始学 Rust 嵌入式 | 从开发环境到真实硬件 |
-| 开源项目拆解 | 真实项目的设计、实现与取舍 |
-| 皮哥的工具箱 | 提高日常研发效率的小工具 |
-| 研发复盘 | 那些测试通过以后才发现的问题 |
+发现项目问题，可以到对应仓库提 Issue 或 Pull Request。涉及硬件时，请带上板型、固件版本和复现步骤，贴日志前记得隐去设备标识和凭据。
 
-每个实验都尽量交代清楚运行环境、操作步骤、预期结果以及已知限制。
-
-## 💡 我们相信
-
-**能写成代码的重复工作，尽量写成代码。**
-
-**能通过测试验证的结论，尽量留下测试。**
-
-**需要真实硬件才能确认的事情，留到硬件上确认。**
-
-AI 可以帮助我们更快地写出程序，工程师依然需要知道，程序究竟有没有做对。
-
-## 🤝 一起参与
-
-欢迎通过 Issues、Discussions 和 Pull Requests 参与项目。
-
-如果你发现了问题，有更好的实现方式，或者希望看到某个主题的完整实验，都可以告诉我。
-
-## 📮 找到我们
-
-- 微信公众号：**沐宸AI**
-- 技术主理人：[皮哥 @byx-darwin](https://github.com/byx-darwin)
-- GitHub：[MCAI-Labs](https://github.com/MCAI-Labs)
+**微信公众号 · 沐宸AI**　｜　[皮哥 @byx-darwin](https://github.com/byx-darwin)　｜　[查看已有选题](https://github.com/MCAI-Labs/.github/issues)
 
 ---
 
 <details>
 <summary><strong>English Introduction</strong></summary>
 
-### About MCAI Labs
+MCAI Labs is the open-source home of 沐宸AI, a WeChat publication by [@byx-darwin](https://github.com/byx-darwin), a software engineer based in Shenzhen. I explore AI-assisted development and Rust through developer tools, embedded systems, and backend services.
 
-MCAI Labs is an open-source engineering lab focused on AI-assisted software development, embedded Rust, and developer tooling.
-
-Founded by a software engineer based in Shenzhen with 15 years of development experience, the lab explores how AI can contribute to real-world engineering, from backend services and command-line tools to resource-constrained embedded devices.
-
-Our goal is to share practical examples, reproducible experiments, and reusable engineering components.
-
-**Areas of interest**
-
-- AI-assisted development and coding agents
-- Embedded Rust, smart displays, and wearable devices
-- Developer tooling and automation
-- Software architecture and testing
-- Real-world engineering practices
-
-Contributions, discussions, and constructive feedback are always welcome.
+Start with the [display experiment](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory). Reducing the RGB565 buffer from 64 to 16 bytes increases the number of writes from 16 to 64 for the same 64 × 8 image. You can check both configurations on your computer. Measuring frame time and power consumption requires a real board.
 
 </details>
 
