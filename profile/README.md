@@ -1,16 +1,4 @@
-<div align="center">
-
-# MCAI Labs · 沐宸AI
-
-### 从一行提示词，到一枚智能戒指。
-
-*From prompts to real devices.*
-
-**AI Engineering　·　Embedded Rust　·　Developer Tools**
-
-</div>
-
----
+![MCAI Labs - 从一行提示词，到一枚智能戒指。](https://raw.githubusercontent.com/MCAI-Labs/.github/main/profile/banner.jpg)
 
 ## 👋 你好，这里是沐宸AI
 
