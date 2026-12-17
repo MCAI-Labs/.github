@@ -1,27 +1,28 @@
 ![MCAI Labs - 从一行提示词，到一块智慧屏。](https://raw.githubusercontent.com/MCAI-Labs/.github/main/profile/banner-pige.jpg)
 
-## 👋 你好，这里是沐宸AI
+# MCAI Labs · 沐宸AI 开源实验室
 
-我是皮哥，在深圳做研发，写了 15 年代码。现在我用 AI 辅助编程，用 Rust 写开发工具、后端服务和嵌入式固件。
+我是[皮哥（@byx-darwin）](https://github.com/byx-darwin)，在深圳做了 15 年研发。我发起了 MCAI Labs，在微信公众号「沐宸AI」写研发故事，在这里分享 **AI 编程实战、Rust 中文教程和嵌入式物联网实验**。
 
-**如果让 AI 帮智慧屏省点内存，它把像素缓冲区缩到原来的四分之一，测试也都过了。你会直接合并吗？**
+从一行提示词，到一块智慧屏。你可以让 AI 帮你读懂 MoteMQ 的 MQTT 主题校验代码，也可以用 Rust 算出一帧图像占多少内存，再到 MoteFrame 里验证缓冲区大小怎样影响刷屏次数。
 
-我还想知道，画完同一幅图，程序得往屏幕写多少次？下面这个实验就是我会交给 AI 的下一步任务。
-
-## 🧭 从公众号来，先选一条路线
+## 🧭 从哪一课开始？
 
 **[打开沐宸AI 学习导航](https://github.com/MCAI-Labs/roadmap)**　·　[按编号找教程](https://github.com/MCAI-Labs/roadmap/blob/main/articles/index.md)　·　[智慧屏十阶段计划](https://github.com/MCAI-Labs/embedded-rust/tree/main/projects/smart-display)
 
-在微信搜 **沐宸AI** 看研发故事。想动手做智慧屏，先学 RS-001，再做 ER-001。想让 AI 帮忙读代码，先试 AI-001，再用 OS-001 核对答案。
+- **想学 AI 辅助编程**　先用 AI-001 练习写项目约定，再用 OS-001 对照 Rust 源码核验 AI 的回答。
+- **想从零做智慧屏**　先用 RS-001 算一帧的字节数，再用 ER-001 模拟屏幕刷新。前两课只需要电脑。
 
 | 栏目 | 第一次来，从这里开始 |
 | --- | --- |
-| [🤖 AI 编程](https://github.com/MCAI-Labs/ai-coding) | [AI-001 · 我的 AGENTS.md 里，哪些话值得留下？](https://github.com/MCAI-Labs/ai-coding/tree/main/03-context-engineering/ai-001-agents-md) |
-| [🦀 Rust 课堂](https://github.com/MCAI-Labs/rust-course) | [RS-001 · 让第一行 Rust 程序算出一帧有多大](https://github.com/MCAI-Labs/rust-course/tree/main/01-getting-started/rs-001-hello-display) |
-| [🔌 嵌入式](https://github.com/MCAI-Labs/embedded-rust) | [ER-001 · 智慧屏省下 48 字节，要多写几次？](https://github.com/MCAI-Labs/embedded-rust/tree/main/09-graphics/er-001-screen-refresh) |
+| [🤖 AI 编程实战](https://github.com/MCAI-Labs/ai-coding) | [AI-001 · 我的 AGENTS.md 里，哪些话值得留下？](https://github.com/MCAI-Labs/ai-coding/tree/main/03-context-engineering/ai-001-agents-md) |
+| [🦀 Rust 100 讲](https://github.com/MCAI-Labs/rust-course) | [RS-001 · 让第一行 Rust 程序算出一帧有多大](https://github.com/MCAI-Labs/rust-course/tree/main/01-getting-started/rs-001-hello-display) |
+| [🔌 Rust 嵌入式](https://github.com/MCAI-Labs/embedded-rust) | [ER-001 · 智慧屏省下 48 字节，要多写几次？](https://github.com/MCAI-Labs/embedded-rust/tree/main/09-graphics/er-001-screen-refresh) |
 | [📦 开源工坊](https://github.com/MCAI-Labs/open-source-lab) | [OS-001 · MoteMQ 怎样判断一个主题名能不能用？](https://github.com/MCAI-Labs/open-source-lab/tree/main/projects/motemq/os-001-topic-name) |
 
 ## 🔬 智慧屏实验 · 省下 48 字节，要多写几次？
+
+假如 AI 把像素缓冲区缩到原来的四分之一，测试也都过了，你会直接合并吗？我会先问，画完同一幅图要多写几次？
 
 先在电脑上模拟刷新一块 **64 × 8 像素**的区域。RGB565 每个像素占 2 字节。一次能装 32 个像素时，画完 512 个像素要写 16 次。换成 8 个像素的缓冲区，就要写 64 次。
 
@@ -77,7 +78,7 @@ cargo test --locked --manifest-path examples/ui-low-memory/Cargo.toml --features
 <details>
 <summary><strong>English Introduction</strong></summary>
 
-MCAI Labs is the open-source home of 沐宸AI, a WeChat publication by [@byx-darwin](https://github.com/byx-darwin), a software engineer based in Shenzhen. I explore AI-assisted development and Rust through developer tools, embedded systems, and backend services.
+MCAI Labs is the open-source home of 沐宸AI, a WeChat publication by [@byx-darwin](https://github.com/byx-darwin), a software engineer based in Shenzhen. Our Chinese-language tutorials cover AI-assisted coding, Rust programming, embedded systems and IoT. Follow the [smart display project](https://github.com/MCAI-Labs/embedded-rust/tree/main/projects/smart-display) or explore [MQTT topic validation in MoteMQ](https://github.com/MCAI-Labs/open-source-lab/tree/main/projects/motemq/os-001-topic-name).
 
 Browse the [learning roadmap](https://github.com/MCAI-Labs/roadmap) or start with the [display experiment](https://github.com/byx-darwin/moteframe/tree/main/examples/ui-low-memory). Reducing the RGB565 buffer from 64 to 16 bytes increases the number of writes from 16 to 64 for the same 64 × 8 image. You can check both configurations on your computer. Measuring frame time and power consumption requires a real board.
 
