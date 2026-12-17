@@ -1,4 +1,4 @@
-![MCAI Labs - 从一行提示词，到一枚智能戒指。](https://raw.githubusercontent.com/MCAI-Labs/.github/main/profile/banner.jpg)
+![MCAI Labs - 从一行提示词，到一块智慧屏。](https://raw.githubusercontent.com/MCAI-Labs/.github/main/profile/banner-display.jpg)
 
 ## 👋 你好，这里是沐宸AI
 
