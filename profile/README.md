@@ -4,7 +4,11 @@
 
 **[沐宸AI 技术网站](https://www.mcai-labs.com/)**　·　[在线读教程](https://www.mcai-labs.com/#courses)　·　[智慧屏专题](https://www.mcai-labs.com/smart-display/)　·　[开源项目](https://www.mcai-labs.com/projects/)
 
-沐宸是我儿子的名字。我是[皮哥（@byx-darwin）](https://github.com/byx-darwin)，在深圳做了 15 年研发。我用他的名字给公众号取名「沐宸AI」，在这里公开教程里的源码和实验步骤，方便你跟着做一遍。
+我是[皮哥（@byx-darwin）](https://github.com/byx-darwin)，在深圳做了 15 年研发。沐宸是我儿子的名字。有张照片，他歪着脑袋托着脸，旁边有个大大的问号。后来，我把这个小问号藏进了 MCAI Labs 的字母 M 里。
+
+**保持好奇，动手验证。** 为什么在 MoteMQ 里，172 个字符的主题名能通过，171 个反而超限？这里有我读过的源码、做过的实验，也有走过的弯路。
+
+[读品牌故事《一个爸爸，和一个小问号》](https://www.mcai-labs.com/story/)　·　[动手验证这道题](https://www.mcai-labs.com/ai-coding/ai-001/)
 
 **从一行提示词，到一块智慧屏。** 你可以先让 AI 帮你读懂 MoteMQ 的 MQTT 主题校验代码，再用 Rust 算出一帧图像占多少内存，最后到 MoteFrame 里验证缓冲区大小怎样影响刷屏次数。
 
